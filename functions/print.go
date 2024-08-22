@@ -1,37 +1,37 @@
-package ascii
-import ("fmt"
-"strings")
-// Receives given text & ASCII art format and prints the text based on given format
-func Print(arts []ASCIIART, text string) {
-	// Ensure there is at least one ASCII art block to prevent index errors
-	if len(arts) == 0 {
-		fmt.Println("No ASCII art available.")
-		return
-	}
+package functions
 
-	lines := strings.Split(text, "\n") // Split the text into individual lines based on "\n".
-	
+import (
+	"fmt"
+	"strings"
+)
+
+// print receives given text and ascii art format and prints the text based on the given format
+func Print(arts []ASCIIART, text string) {
+	lines := strings.Split(text, "\\n") // split the text into individual lines based on the "\n"
+
+	// go through each line of the input text
 	for _, lineText := range lines {
-		if lineText == "" {
-			fmt.Println() // Print an empty line for visual separation
+		if lineText == "" { // if the current line is empty, print a new line
+			fmt.Println()
 			continue
 		}
 
-		// Iterate over each line of ASCII art
+		// go through each line of the ascii art representation
 		for line := 0; line < len(arts[0]); line++ {
+			// go through each character in the current line of text
 			for _, char := range lineText {
-				artIndex := int(char) - 32 // Calculate the index of the character in the ASCII art slice
-
-				if artIndex >= 0 && artIndex < len(arts) { // Check if index is within bounds
-					fmt.Print(arts[artIndex][line])
+				if char >= 32 && char <= 126 { // check if the character is within the printable ascii range
+					artIndex := char - 32           // calculate the index of the character in the ascii art slice
+					fmt.Print(arts[artIndex][line]) // print the corresponding line of ascii art for the character
 				} else {
-					// Print spaces if the character is not in the ASCII art slice
+					// if the character is not printable, print spaces
 					for i := 0; i < len(arts[0][line]); i++ {
 						fmt.Print(" ")
 					}
 				}
 			}
-			fmt.Println() // Move to the next line of ASCII art
+			// move to the next line after printing all characters in the current line of ascii art
+			fmt.Println()
 		}
 	}
 }
